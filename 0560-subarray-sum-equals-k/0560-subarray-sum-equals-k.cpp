@@ -1,6 +1,7 @@
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
+        //O(n) tc and O(n) sc
         int n = nums.size();
         int count = 0;
         int currSum = 0;
