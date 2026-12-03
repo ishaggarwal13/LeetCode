@@ -3,16 +3,20 @@ public:
     int subarraySum(vector<int>& nums, int k) {
         int n = nums.size();
         int count = 0;
+        int currSum = 0;
+        unordered_map<int, int> mp;
+        mp[0] = 1; // accounts for subarrays starting at index zero.
 
         for(int i=0; i<n; i++){
-            int sum = 0;
-            for(int j=i; j<n; j++){
-                sum += nums[j];
+            currSum += nums[i];
 
-                if(sum == k){
-                    count++;
-                }
+            int findSum = currSum - k;
+
+            if(mp.find(findSum) != mp.end()){
+                count += mp[findSum];
             }
+
+            mp[currSum]++;
         }
         return count;
     }
