@@ -1,19 +1,15 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int mini = INT_MAX;
-        int maxi = INT_MIN;
+        int bestbuy=prices[0];
+        int profit=0;
 
-        for(int i=0; i<prices.size(); i++){
-            // to find minimum so far
-            mini = min(mini, prices[i]);
-
-            // to find the profit
-            int profit = prices[i] - mini;
-
-            //to find the maximum of profit
-            maxi = max(maxi, profit);
+        for(int i=0;i<prices.size();i++){
+            bestbuy=min(prices[i],bestbuy);
+            profit=max(profit,prices[i]-bestbuy);
+            
+           
         }
-        return maxi;
+        return profit;
     }
 };
