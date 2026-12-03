@@ -1,17 +1,17 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        //OPTIMIZE IN ONE PASs hash map
+        int n = nums.size();
         unordered_map<int, int> mp;
 
-        for(int i=0; i<nums.size(); i++){
-            int num = target - nums[i];
-            if(mp.count(num)){
-                return {mp[num], i};
+        for(int i=0; i<n; i++){
+            int complement = target - nums[i];
+            if(mp.find(complement) != mp.end()){
+                return {mp[complement], i};
             }
             mp[nums[i]] = i;
-
         }
-        return {-1, -1};
+
+        return {};
     }
 };
