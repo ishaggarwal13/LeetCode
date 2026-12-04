@@ -1,17 +1,17 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        //brute force O(n^2)
+        // O(n)
         int length = 0;
-        for(int i=0; i<s.size(); i++){
-            unordered_set<char> st;
+        unordered_set<char> st;
+        int i=0, j=0, n=s.size();
 
-            for(int j=i; j<s.size(); j++){
-                if(st.find(s[j]) != st.end()){
-                    break;
-                }
-                st.insert(s[j]);
-                length = max(length, j-i+1);
+        while(i<n && j<n){
+            if(st.find(s[j]) != st.end()){
+                st.erase(s[i++]);
+            } else {
+                st.insert(s[j++]);
+                length = max(length, j-i);
             }
         }
         return length;
