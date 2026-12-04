@@ -3,17 +3,17 @@ public:
     int lengthOfLongestSubstring(string s) {
         // O(n)
         int length = 0;
-        unordered_set<char> st;
-        int i=0, j=0, n=s.size();
+        unordered_map<char, int> mp;
+        int left = 0;
 
-        while(i<n && j<n){
-            if(st.find(s[j]) != st.end()){
-                st.erase(s[i++]);
-            } else {
-                st.insert(s[j++]);
-                length = max(length, j-i);
+        for(int right=0; right<s.size(); right++){
+            if(mp.find(s[right]) != mp.end()){
+                left = max(left, mp[s[right]] + 1);
             }
+            mp[s[right]] = right;
+            length = max(length, right-left+1);
         }
+
         return length;
     }
 };
