@@ -4,7 +4,6 @@ public:
         //two pointers apporch 0(n)
         int left = 0;
         int right = numbers.size()-1;
-        vector<int> ans;
 
         while(left < right){
             int sum = numbers[left] + numbers[right];
@@ -14,12 +13,9 @@ public:
             } else if(sum < target){
                 left++;
             } else {
-                ans.push_back(left+1);
-                ans.push_back(right+1);
-                left++;
-                right--;
+                return {left + 1, right + 1};
             }
         }
-        return ans;
+        return {};
     }
 };
