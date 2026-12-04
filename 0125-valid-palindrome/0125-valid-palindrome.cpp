@@ -1,20 +1,28 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        //stack
-        stack<char> st;
-        for(char c : s){
-            if(isalnum(c)) {
-                st.push(tolower(c));
+        int left = 0;
+        int right = s.size()-1;
+
+        while(left < right){
+            if(!isalnum(s[left])){
+                left++;
+                continue;
             }
+
+            if(!isalnum(s[right])){
+                right--;
+                continue;
+            }
+
+            if(tolower(s[left]) != tolower(s[right])){
+                return false;
+            }
+
+            left++;
+            right--;
         }
 
-        for(char c : s){
-            if(isalnum(c)){
-                if(tolower(c) != st.top()) return false;
-                st.pop();
-            }
-        }
         return true;
     }
 };
