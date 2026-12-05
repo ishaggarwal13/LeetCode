@@ -11,21 +11,14 @@
  */
 class Solution {
 public: //O(n) & O(1)
-    void inorder(TreeNode* root, vector<int>& ans){
-        if(root == nullptr) return;
-        inorder(root->left, ans);
-        ans.push_back(root->val);
-        inorder(root->right, ans);
+    bool dfs(TreeNode* root, long long mini, long long maxi){
+        if(root == nullptr) return true;
+        // check if root is in range -infinity to +infinity
+        if(mini >= root->val || root->val >= maxi) return false;
+
+        return dfs(root->left, mini, root->val) && dfs(root->right, root->val, maxi);
     }
     bool isValidBST(TreeNode* root) {
-        vector<int> ans;
-        inorder(root, ans);
-
-        for(int i=1; i<ans.size(); i++){
-            if(ans[i] <= ans[i-1]){
-                return false;
-            }
-        }
-        return true;
+        return dfs(root, LLONG_MIN, LLONG_MAX);
     }
 };
