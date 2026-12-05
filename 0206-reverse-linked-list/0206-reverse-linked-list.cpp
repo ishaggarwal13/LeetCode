@@ -11,12 +11,16 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        if(!head || !head->next) return head;
+        ListNode* prev = nullptr;
+        ListNode* curr = head;
 
-        //newnode points to last node
-        ListNode* newNode = reverseList(head->next); //head->next points to 5
-        head->next->next = head; //head->next = 5, 5->next = 4
-        head->next = nullptr;
-        return newNode;
+        while(curr){
+            ListNode* nextNode = curr->next;
+            curr->next = prev;
+
+            prev = curr;
+            curr = nextNode;
+        }
+        return prev;
     }
 };
