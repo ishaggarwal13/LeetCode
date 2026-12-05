@@ -13,13 +13,13 @@ public:
 
             if (nums[left] <= nums[mid]) {
                 // Left half is sorted
-                if (nums[left] <= target && target <= nums[mid]){
+                if (nums[left] <= target && target < nums[mid]){
                     right = mid-1;
                 } else {
                     left = mid+1;
                 }
             } else {
-                if (nums[right] >= target && target >= nums[mid]){
+                if (nums[right] >= target && target > nums[mid]){
                     left = mid + 1;
                 } else {
                     right = mid - 1;
