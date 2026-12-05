@@ -12,22 +12,11 @@
 class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
-        //mirror tree - BFS FOR O(N) & O(N)
-        if(root == NULL) return NULL;
+        if(root == nullptr) return NULL;
 
-        queue<TreeNode*> s;
-        s.push(root);
-
-        while(!s.empty()){
-            TreeNode* curr = s.front();
-            s.pop();
-
-            swap(curr->left, curr->right);
-
-            if(curr->left) s.push(curr->left);
-            if(curr->right) s.push(curr->right);
-        }
-
+        swap(root->left, root->right);
+        invertTree(root->left);
+        invertTree(root->right);
         return root;
     }
 };
