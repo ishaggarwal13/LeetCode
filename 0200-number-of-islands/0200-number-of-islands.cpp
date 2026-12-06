@@ -1,38 +1,38 @@
 class Solution {
 public:
     int numIslands(vector<vector<char>>& grid) {
-        int n = grid.size();
-        int m = grid[0].size();
+        int m = grid.size();
+        int n = grid[0].size();
+
         int count = 0;
 
-        // Up, down, left, right
-        int dr[] = {-1, 1, 0, 0};
-        int dc[] = {0, 0, -1, 1};
+        int delRow[] = {-1, 1, 0, 0};
+        int delCol[] = {0, 0, -1, 1}; 
 
-        for(int i=0; i<n; i++){
-            for(int j=0; j<m; j++){
-                if (grid[i][j] == '0') continue;
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(grid[i][j] == '1') {
+                    count++;
 
-                count++;
+                    queue<pair<int, int>> q;
+                    q.push({i, j});
+                    grid[i][j] = '0'; //making 0
 
-                queue<pair<int, int>> q;
-                q.push({i, j});
-                grid[i][j] = '0';
+                    while(!q.empty()){
+                        auto [r,c] = q.front();
+                        q.pop();
 
-                while (!q.empty()) {
-                    auto [r, c] = q.front();
-                    q.pop();
+                        for(int i = 0; i < 4; i++) {
+                            int nr = r + delRow[i];
+                            int nc = c + delCol[i];
 
-                    for (int d = 0; d < 4; d++) {
-                        int nr = r + dr[d];
-                        int nc = c + dc[d];
+                            if(nr >= 0 && nr < m &&
+                               nc >= 0 && nc < n &&
+                               grid[nr][nc] == '1') {
 
-                        if (nr >= 0 && nc >= 0 &&
-                            nr < n && nc < m &&
-                            grid[nr][nc] == '1') {
-
-                            grid[nr][nc] = '0';
-                            q.push({nr, nc});
+                                q.push({nr, nc});
+                                grid[nr][nc] = '0';
+                            }
                         }
                     }
                 }
