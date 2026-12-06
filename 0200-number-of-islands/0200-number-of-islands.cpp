@@ -1,40 +1,32 @@
 class Solution {
 public:
+    void dfs(int row, int col, vector<vector<char>>& grid){
+        int m = grid.size();
+        int n = grid[0].size();
+
+        if(row < 0 || row >= m || col < 0 || col >= n ||
+           grid[row][col] == '0') {
+            return;
+        }
+
+        grid[row][col] = '0';
+
+        dfs(row-1, col, grid);
+        dfs(row+1, col, grid);
+        dfs(row, col-1, grid);
+        dfs(row, col+1, grid);
+    }
     int numIslands(vector<vector<char>>& grid) {
         int m = grid.size();
         int n = grid[0].size();
 
         int count = 0;
 
-        int delRow[] = {-1, 1, 0, 0};
-        int delCol[] = {0, 0, -1, 1}; 
-
         for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
                 if(grid[i][j] == '1') {
                     count++;
-
-                    queue<pair<int, int>> q;
-                    q.push({i, j});
-                    grid[i][j] = '0'; //making 0
-
-                    while(!q.empty()){
-                        auto [r,c] = q.front();
-                        q.pop();
-
-                        for(int i = 0; i < 4; i++) {
-                            int nr = r + delRow[i];
-                            int nc = c + delCol[i];
-
-                            if(nr >= 0 && nr < m &&
-                               nc >= 0 && nc < n &&
-                               grid[nr][nc] == '1') {
-
-                                q.push({nr, nc});
-                                grid[nr][nc] = '0';
-                            }
-                        }
-                    }
+                    dfs(i, j, grid);
                 }
             }
         }
