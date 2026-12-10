@@ -344,6 +344,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [2254-check-if-every-row-and-column-contains-all-numbers](https://github.com/ishaggarwal13/LeetCode/tree/master/2254-check-if-every-row-and-column-contains-all-numbers) |
 | [2256-minimum-average-difference](https://github.com/ishaggarwal13/LeetCode/tree/master/2256-minimum-average-difference) |
 | [2267-minimum-difference-in-sums-after-removal-of-elements](https://github.com/ishaggarwal13/LeetCode/tree/master/2267-minimum-difference-in-sums-after-removal-of-elements) |
+| [2295-replace-elements-in-an-array](https://github.com/ishaggarwal13/LeetCode/tree/master/2295-replace-elements-in-an-array) |
 | [2320-find-all-k-distant-indices-in-an-array](https://github.com/ishaggarwal13/LeetCode/tree/master/2320-find-all-k-distant-indices-in-an-array) |
 | [2333-minimum-sum-of-squared-difference](https://github.com/ishaggarwal13/LeetCode/tree/master/2333-minimum-sum-of-squared-difference) |
 | [2343-count-unguarded-cells-in-the-grid](https://github.com/ishaggarwal13/LeetCode/tree/master/2343-count-unguarded-cells-in-the-grid) |
@@ -721,6 +722,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [2232-adding-spaces-to-a-string](https://github.com/ishaggarwal13/LeetCode/tree/master/2232-adding-spaces-to-a-string) |
 | [2243-calculate-digit-sum-of-a-string](https://github.com/ishaggarwal13/LeetCode/tree/master/2243-calculate-digit-sum-of-a-string) |
 | [2260-divide-a-string-into-groups-of-size-k](https://github.com/ishaggarwal13/LeetCode/tree/master/2260-divide-a-string-into-groups-of-size-k) |
+| [2295-replace-elements-in-an-array](https://github.com/ishaggarwal13/LeetCode/tree/master/2295-replace-elements-in-an-array) |
 | [2343-count-unguarded-cells-in-the-grid](https://github.com/ishaggarwal13/LeetCode/tree/master/2343-count-unguarded-cells-in-the-grid) |
 | [2411-spiral-matrix-iv](https://github.com/ishaggarwal13/LeetCode/tree/master/2411-spiral-matrix-iv) |
 | [2436-make-array-zero-by-subtracting-equal-amounts](https://github.com/ishaggarwal13/LeetCode/tree/master/2436-make-array-zero-by-subtracting-equal-amounts) |
@@ -1114,6 +1116,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [2122-count-special-quadruplets](https://github.com/ishaggarwal13/LeetCode/tree/master/2122-count-special-quadruplets) |
 | [2204-find-subsequence-of-length-k-with-the-largest-sum](https://github.com/ishaggarwal13/LeetCode/tree/master/2204-find-subsequence-of-length-k-with-the-largest-sum) |
 | [2254-check-if-every-row-and-column-contains-all-numbers](https://github.com/ishaggarwal13/LeetCode/tree/master/2254-check-if-every-row-and-column-contains-all-numbers) |
+| [2295-replace-elements-in-an-array](https://github.com/ishaggarwal13/LeetCode/tree/master/2295-replace-elements-in-an-array) |
 | [2356-largest-combination-with-bitwise-and-greater-than-zero](https://github.com/ishaggarwal13/LeetCode/tree/master/2356-largest-combination-with-bitwise-and-greater-than-zero) |
 | [2436-make-array-zero-by-subtracting-equal-amounts](https://github.com/ishaggarwal13/LeetCode/tree/master/2436-make-array-zero-by-subtracting-equal-amounts) |
 | [2479-meeting-rooms-iii](https://github.com/ishaggarwal13/LeetCode/tree/master/2479-meeting-rooms-iii) |
